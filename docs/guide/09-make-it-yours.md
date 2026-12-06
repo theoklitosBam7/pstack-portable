@@ -1,6 +1,6 @@
 # Make it yours
 
-poteto-mode is one person's style. The playbooks, routing, and model roles underneath it work just as well with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, authoring a focused skill, and testing a skill change before you trust it.
+poteto-mode is one person's style. The playbooks, routing, and model roles underneath it work just as well with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, auditing agent instructions, and testing a skill change before you trust it.
 
 Start smaller than you think. You don't need many skills on day one, or even this whole plugin. Prompt plainly, watch where agents fail, and add a skill or a check when the same failure shows up twice.
 
@@ -49,6 +49,16 @@ It reads recent commits, reverts, review comments, and comments that explain wor
 
 Run it with no argument and it finds the classes from history on its own. `/reflect` and `/correct` split the work. `/reflect` improves skills from one session. `/correct` changes the repo so a mistake class can't come back. Pair it with `/architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
 
+## Audit agent instructions with `/no-prose`
+
+Use [`/no-prose`](../../skills/no-prose/SKILL.md) when `AGENTS.md` or your skills have accumulated rules you no longer trust. `/correct` starts from repeated mistakes. `/no-prose` starts from the instructions already in the repo.
+
+```text
+/no-prose audit AGENTS.md and the release skills. show which rules could become checks, and leave the files unchanged.
+```
+
+When you ask it to make changes, it turns enforceable rules into checks and proves each check catches a real violation before removing the old instruction. Keep operational and safety guardrails that no check covers. If you're still unsure which prose helps, compare full, domain-only, and minimal instructions on the same tasks. Set the bar for keeping more text before running the [blind eval](#test-a-skill-change-blind).
+
 ## Author a focused skill
 
 When you already know the workflow you want to capture:
@@ -87,7 +97,7 @@ When a skill keeps missing and you know what it should do, change and test it in
 
 Asking for the eval up front keeps the edit honest. A fix written from one bad session tends to overfit that session, and over many edits the skill drifts. The eval catches the drift before it ships.
 
-The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) is built around one failure mode, the observer effect. An agent that knows it's being evaluated behaves differently. So candidate agents get an organic-looking task in sanitized directories, never the words "eval" or "candidate", and never each other's existence. One judge scores all outputs under neutral labels, and chain-following gets graded from which files each candidate actually read, not from what it claims.
+The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) pairs each change with an unchanged control on the same task and model. Set the checks and the adoption threshold before running, and repeat trials when the result could swing. Give candidates a natural prompt in isolated directories without telling them what you're comparing. Use deterministic checks first. If judgment still matters, show the judge artifacts under neutral labels. When transcripts are available, use them to check what each candidate actually read and whether the runs stayed isolated.
 
 Read every output yourself before accepting the verdict. If you disagree with the judge, suspect the rubric before you suspect your judgment.
 

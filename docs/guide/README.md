@@ -12,7 +12,7 @@ Here's what you'll learn:
 6. [Verify and ship](./06-verify-and-ship.md). Check app behavior, verify properties, vet benchmarks, and ship a focused PR.
 7. [Run work while you sleep](./07-overnight.md). Establish trust before loops, keep a decision log, and coordinate work across agents.
 8. [Steer with principle names](./08-principles.md). The 24 names that redirect an agent mid-task.
-9. [Make it yours](./09-make-it-yours.md). Make your own mode, use `/correct` for repeated mistakes, and test skill changes.
+9. [Make it yours](./09-make-it-yours.md). Make your own mode, fix repeated mistakes with `/correct`, audit instructions with [`/no-prose`](./09-make-it-yours.md#audit-agent-instructions-with-no-prose), and test skill changes.
 10. [Recipes and pitfalls](./10-recipes-and-pitfalls.md). Prompts to copy and mistakes to skip.
 
 Read the pages in order the first time. After that, each page stands alone.
