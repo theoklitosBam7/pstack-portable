@@ -249,7 +249,8 @@ def cmd_doctor():
 
 def md_files():
     files = set()
-    for pat in ("skills/**/SKILL.md", "automations/**/SKILL.md", "agents/*.md", "README.md", "docs/**/*.md"):
+    for pat in ("skills/**/SKILL.md", "skills/poteto-mode/worker.md", "automations/**/SKILL.md",
+                "agents/*.md", "README.md", "docs/**/*.md"):
         files.update(REPO.glob(pat))
     return sorted(files)
 

@@ -22,10 +22,20 @@ After detection, read `references/<harness>.md` from this skill and apply it for
 - **ask-user(question, options).** One structured question, two to five options, free-form always allowed. Use it where a pstack skill says to ask with options.
 - **todolist(items).** A tracked task list the user can see. Update it as steps complete.
 - **spawn-subagent(brief, model-role, mode).** One subagent with a standalone brief. Mode is `foreground`, `background`, or `readonly`. Fan-outs spawn all subagents in one message. The model-role names a line from the model config below, or `session` for the current model. Apply the active adapter's budget instructions to each spawn. Briefs stand alone and include goal, scope, verification, and report format.
-- **persona(name).** pstack ships two personas, `poteto-agent` and `comment-sicko`, as markdown files in the plugin's `agents/` directory. When the harness supports custom subagent personas, install or reference them there. Otherwise paste the persona file's full text at the top of the subagent brief.
+- **persona(name).** pstack ships two personas, `poteto-agent` and `comment-sicko`, as markdown files in the plugin's `agents/` directory. When the harness supports custom subagent personas, install or reference them there. Otherwise paste the persona file's full text in the subagent brief, after any worker kickoff line.
 - **discover-mcps.** List the MCP servers configured in this harness, so a skill can pick evidence sources.
 - **find-transcripts.** Locate this workspace's session transcripts on disk.
 - **cloud-run(brief).** Run a subagent on managed remote compute instead of this machine. Used when a skill calls for parallel isolated workers that do not need local state.
+
+## Worker kickoffs
+
+For a worker launched under `/poteto-mode`, put this on the first line of the task brief, before any inline persona, title, or task text:
+
+```text
+Read <absolute path to worker.md> before anything else.
+```
+
+Resolve [worker.md](../poteto-mode/worker.md) from the active `poteto-mode` install. Use an absolute path readable in the receiving worker's environment, not the parent's path when the worker is on another machine. Verify the file is available there before dispatch. If the harness cannot make it available, report the limitation and use the no-subagents fallback where it meets the task. Do not silently drop the kickoff. Use the same rule for nested workers. The [Eval playbook](../poteto-mode/playbooks/eval.md) owns the context given to blinded candidates and judges; keep the worker kickoff out of those briefs.
 
 ## Model roles
 

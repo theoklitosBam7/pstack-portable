@@ -7,7 +7,7 @@
 | ask-user | none built in. Ask in plain chat text with options as a markdown list |
 | todolist | none, the tool was removed. Keep a markdown checklist in the reply |
 | spawn-subagent | built-in specialists `Review`, `Search`, `Oracle`, `Librarian` are auto-delegated with isolated context. No user-defined markdown personas, so custom roles only via the plugin API `amp.createAgent({ name, model, instructions, tools })` |
-| persona | no markdown persona support. Paste `agents/poteto-agent.md` or `agents/comment-sicko.md` in full at the top of the subagent brief or plugin-agent instructions |
+| persona | no markdown persona support. Paste `agents/poteto-agent.md` or `agents/comment-sicko.md` in full into the subagent brief after any worker kickoff line, or into the plugin-agent instructions |
 | discover-mcps | `amp mcp doctor` for status, config under `amp.mcpServers` in `~/.config/amp/settings.json` and `.amp/settings.json` |
 | find-transcripts | on-disk location undocumented. Treat as unavailable and apply the fallback policy |
 | cloud-run | Orbs, per-thread cloud machines, `amp -ox "<prompt>"`. Automations schedule thread wake-ups |
