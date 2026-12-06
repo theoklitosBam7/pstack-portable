@@ -97,7 +97,7 @@ When a skill keeps missing and you know what it should do, change and test it in
 
 Asking for the eval up front keeps the edit honest. A fix written from one bad session tends to overfit that session, and over many edits the skill drifts. The eval catches the drift before it ships.
 
-The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) pairs each change with an unchanged control on the same task and model. Set the checks and the adoption threshold before running, and repeat trials when the result could swing. Give candidates a natural prompt in isolated directories without telling them what you're comparing. Use deterministic checks first. If judgment still matters, show the judge artifacts under neutral labels. When transcripts are available, use them to check what each candidate actually read and whether the runs stayed isolated.
+The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) pairs each change with an unchanged control on the same task and model. Set the checks and the adoption threshold before running, and repeat trials when the result could swing. Give candidates a natural prompt in isolated directories, each condition with its own instruction and skill sources, without telling them what you're comparing. Use deterministic checks first. If judgment still matters, show the judge standalone copies under neutral labels, away from the candidate directories. When transcripts are available, use them to check what each candidate actually read and whether the runs stayed isolated.
 
 Read every output yourself before accepting the verdict. If you disagree with the judge, suspect the rubric before you suspect your judgment.
 
