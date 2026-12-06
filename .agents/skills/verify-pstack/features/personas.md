@@ -1,6 +1,6 @@
 # Personas
 
-Two markdown subagent personas ship in `agents/`: `poteto-agent.md` (a delegate during a poteto-mode run) and `comment-sicko.md` (read-only comment reviewer). The parent chat runs the playbook. Harnesses with persona support install them into their persona directory; others inline the file's text at the top of the brief.
+Two markdown subagent personas ship in `agents/`: `poteto-agent.md` (a delegate during a poteto-mode run) and `comment-sicko.md` (read-only comment reviewer). The parent chat runs the playbook. Harnesses with persona support install them into their persona directory; others inline the persona after any worker kickoff line.
 
 ## Sub-features
 

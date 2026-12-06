@@ -104,6 +104,8 @@ A long chat accumulates context from the last task. When you change subjects, sa
 
 ## Give parallel work its own worktree
 
+When `/poteto-mode` delegates, the first line tells each worker to open the [shared worker brief](../../skills/poteto-mode/worker.md). Fresh workers get the same expectations even when the harness doesn't pass on the parent conversation. A worker that delegates again uses the same kickoff. You still set the scope, acceptance checks, and approval gates.
+
 Agents sharing a repository can conflict over files, ports, and build output. Ask for isolation up front:
 
 ```text

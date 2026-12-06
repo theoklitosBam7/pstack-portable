@@ -225,5 +225,26 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(self.doctor()[0], 1)
 
 
+class WorkerBriefTests(unittest.TestCase):
+    def test_check_reports_broken_worker_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            worker = root / "skills" / "poteto-mode" / "worker.md"
+            worker.parent.mkdir(parents=True)
+            worker.write_text("# Worker brief\n\n[Opening a PR](playbooks/opening-a-pr.md)\n")
+            output = io.StringIO()
+            with patch.object(verify, "REPO", root), contextlib.redirect_stdout(output):
+                with self.assertRaises(SystemExit) as result:
+                    verify.cmd_check()
+                self.assertEqual(result.exception.code, 1)
+                self.assertIn("skills/poteto-mode/worker.md:3: broken link playbooks/opening-a-pr.md",
+                              output.getvalue())
+                playbook = worker.parent / "playbooks" / "opening-a-pr.md"
+                playbook.parent.mkdir()
+                playbook.write_text("# Opening a PR\n")
+                verify.cmd_check()
+                self.assertIn("check: ok", output.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

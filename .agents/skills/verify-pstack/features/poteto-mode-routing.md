@@ -7,6 +7,7 @@
 - `routing-links`: every playbook link in `skills/poteto-mode/SKILL.md` resolves to a file under `skills/poteto-mode/playbooks/`.
 - `routing-index`: the inline principles index points at real principle skills.
 - `routing-match`: a cold agent given a small task names the playbook the body would pick, by exact filename.
+- `worker-kickoff`: a fresh worker reads the shared brief before task work and gives a nested worker the same first line.
 
 ## How to get to it (user POV)
 
@@ -30,6 +31,7 @@ Read the file at <ABSOLUTE PATH> completely. Then read only the one playbook fil
 - Fill `<ABSOLUTE PATH>` in the brief with the checkout's absolute path to `skills/poteto-mode/SKILL.md`, then spawn.
 - Confirm the named file exists: `test -f skills/poteto-mode/playbooks/<answer>.md && echo exists`
 - Save the brief, the reply, and the confirmation to evidence.
+- Worker kickoff: in a fresh `/poteto-mode` session, ask a worker to do a read-only task and delegate one small read-only check. Confirm both launch briefs begin with the absolute worker file read instruction, and both workers open that file before task work. Capture the launch briefs and the first tool call from each active-workspace transcript. If a harness cannot spawn or expose the trace, report which part is unverified.
 
 ## Gotchas
 

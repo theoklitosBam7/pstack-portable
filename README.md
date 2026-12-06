@@ -69,7 +69,7 @@ replay the edit at this repo's root. the [`harness`](./skills/harness/SKILL.md) 
 
 two skills are renamed locally: `skills/tdd` is `skills/pstack-tdd`, and `skills/teach` is `skills/pstack-teach`. the names dodge collisions with [mattpocock/skills](https://github.com/mattpocock/skills), which installs same-named skills into the same `~/.agents/skills` directory. replay upstream `tdd` or `teach` edits into the renamed directories.
 
-the selective port of [upstream #1422](https://github.com/cursor/plugins/pull/1422) adds Eval controls and `/no-prose`. the full-sync baseline, model routing, and worker kickoff are unchanged.
+the selective port of [upstream #1422](https://github.com/cursor/plugins/pull/1422) adds Eval controls and `/no-prose`. a separate port of [upstream #1249](https://github.com/cursor/plugins/pull/1249) adds the [shared worker kickoff](./skills/poteto-mode/worker.md). the full-sync baseline, model routing, and planning and review workflows are unchanged.
 
 ## get started
 
