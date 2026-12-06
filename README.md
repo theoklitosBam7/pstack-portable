@@ -69,6 +69,8 @@ replay the edit at this repo's root. the [`harness`](./skills/harness/SKILL.md) 
 
 two skills are renamed locally: `skills/tdd` is `skills/pstack-tdd`, and `skills/teach` is `skills/pstack-teach`. the names dodge collisions with [mattpocock/skills](https://github.com/mattpocock/skills), which installs same-named skills into the same `~/.agents/skills` directory. replay upstream `tdd` or `teach` edits into the renamed directories.
 
+the selective port of [upstream #1422](https://github.com/cursor/plugins/pull/1422) adds Eval controls and `/no-prose`. the full-sync baseline, model routing, and worker kickoff are unchanged.
+
 ## get started
 
 two steps:
@@ -179,6 +181,7 @@ on cursor, pick [`/poteto-mode`](./skills/poteto-mode/SKILL.md) from the `/` men
 | [`/pstack-teach`](./skills/pstack-teach/SKILL.md) | you want to actually understand a change or subsystem, not a summary of it. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 | [`/pstack-tdd`](./skills/pstack-tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 | [`/no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
+| [`/no-prose`](./skills/no-prose/SKILL.md) | audit agent instructions, turn enforceable rules into checks, and test which prose still helps. |
 | [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
 | [`/figure-it-out`](./skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
 | [`/show-me-your-work`](./skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |

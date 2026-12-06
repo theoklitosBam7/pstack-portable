@@ -1,0 +1,7 @@
+interface:
+  display_name: "No Prose"
+  short_description: "Audit agent instructions and replace prose with checks"
+  default_prompt: "Use $no-prose to audit these agent instructions and identify rules that belong in checks."
+
+policy:
+  allow_implicit_invocation: false
