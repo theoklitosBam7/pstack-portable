@@ -89,7 +89,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Start each worker with the [shared worker brief](worker.md).** Use the [harness kickoff format](../harness/SKILL.md#worker-kickoffs) for direct and nested delegation, including workers started by a routed skill. It does not change personas, model roles, or reasoning budgets.
+**Start each worker with the [shared worker brief](worker.md).** Use the [harness kickoff format](../harness/SKILL.md#worker-kickoffs) for direct and nested delegation, including workers started by a routed skill. It does not change personas, model roles, or reasoning budgets. The [Eval playbook](playbooks/eval.md) owns the context for blinded candidates and judges; omit the kickoff and the `poteto-agent` persona from those briefs.
 
 **Use the `poteto-agent` persona for subagents spawned inside playbook steps**, per the **harness** skill. `/poteto-mode` and `poteto-agent` use the same persona. Routed skills such as `interrogate`, `reflect`, and `swarm` choose their own model roles. Follow those roles.
 
