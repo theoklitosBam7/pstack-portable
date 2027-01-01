@@ -1,5 +1,7 @@
 # pstack
 
+> **Retired:** This fork is no longer maintained. My actively maintained agent skills are in [theoklitosBam7/skills](https://github.com/theoklitosBam7/skills). That repository is a separate collection of reusable skills, not a drop-in replacement for the full pstack workflow. The documentation and releases below are preserved for reference and existing pinned installs. For the original Cursor plugin, see [upstream pstack](https://github.com/cursor/plugins/tree/main/pstack).
+
 > **this is `pstack-portable`**, a standalone, harness-agnostic fork of the [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) cursor plugin. the port keeps the upstream voice, adds the [`harness`](./skills/harness/SKILL.md) skill, and uses harness-neutral wording. the original stays a pristine cursor plugin upstream.
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
